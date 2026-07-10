@@ -1,0 +1,262 @@
+
+
+================================================================
+== Synthesis Summary Report of 'sha256_hasher'
+================================================================
++ General Information: 
+    * Date:           Thu Jul  9 13:31:36 2026
+    * Version:        2025.2 (Build 6295257 on Nov 14 2025)
+    * Project:        miner
+    * Solution:       hls (Vivado IP Flow Target)
+    * Product family: zynq
+    * Target device:  xc7z020-clg400-1
+    
+
+* Performance & Resource Estimates: 
++---------------------------------------------+------+---------------------+----------+---------+------+----------+---------+-----------+------+---------+----+-----------+------------+-----+
+|                   Modules                   | Issue|                     | Iteration|         | Trip |          |       Latency       |      |         |    |           |            |     |
+|                   & Loops                   | Type |    Violation Type   |  Latency | Interval| Count| Pipelined| (cycles)|    (ns)   | Slack|  BRAM   | DSP|     FF    |     LUT    | URAM|
++---------------------------------------------+------+---------------------+----------+---------+------+----------+---------+-----------+------+---------+----+-----------+------------+-----+
+|+ sha256_hasher                              |     -|                    -|         -|        -|     -|        no|        -|          -|  0.35|  2 (~0%)|   -|  4381 (4%)|  5604 (10%)|    -|
+| + sha256_hasher_Pipeline_VITIS_LOOP_144_1   |     -|                    -|         -|        -|     -|       yes|       10|    100.000|  2.39|        -|   -|   10 (~0%)|    67 (~0%)|    -|
+|  o VITIS_LOOP_144_1                         |     -|                    -|         2|        1|     8|       yes|        8|     80.000|  7.30|        -|   -|          -|           -|    -|
+| + sha256_hasher_Pipeline_VITIS_LOOP_148_2   |     -|                    -|         -|        -|     -|       yes|        5|     50.000|  2.56|        -|   -|    7 (~0%)|    58 (~0%)|    -|
+|  o VITIS_LOOP_148_2                         |     -|                    -|         2|        1|     3|       yes|        3|     30.000|  7.30|        -|   -|          -|           -|    -|
+| o VITIS_LOOP_156_3                          |     -|                    -|       354|        -|     -|        no|        -|          -|  7.30|        -|   -|          -|           -|    -|
+|  + sha256_hasher_Pipeline_VITIS_LOOP_94_1   |     -|                    -|         -|        -|     -|       yes|       12|    120.000|  1.66|        -|   -|    6 (~0%)|    53 (~0%)|    -|
+|   o VITIS_LOOP_94_1                         |     -|                    -|         1|        1|    10|       yes|       10|    100.000|  7.30|        -|   -|          -|           -|    -|
+|  + hash                                     |     -|                    -|         -|      149|     -|        no|      149|  1.490e+03|  0.35|  1 (~0%)|   -|  1762 (1%)|   1988 (3%)|    -|
+|   + hash_Pipeline_VITIS_LOOP_63_1           |     -|                    -|         -|        -|     -|       yes|      132|  1.320e+03|  0.35|  1 (~0%)|   -|  975 (~0%)|   1175 (2%)|    -|
+|    o VITIS_LOOP_63_1                        |    II|    Memory Dependency|         4|        2|    64|       yes|      130|  1.300e+03|  7.30|        -|   -|          -|           -|    -|
+|  + sha256_hasher_Pipeline_VITIS_LOOP_100_2  |     -|                    -|         -|        -|     -|       yes|        7|     70.000|  1.66|        -|   -|    6 (~0%)|    53 (~0%)|    -|
+|   o VITIS_LOOP_100_2                        |     -|                    -|         1|        1|     5|       yes|        5|     50.000|  7.30|        -|   -|          -|           -|    -|
+|  + hash_1                                   |     -|                    -|         -|      149|     -|        no|      149|  1.490e+03|  0.35|  1 (~0%)|   -|  1506 (1%)|   1938 (3%)|    -|
+|   + hash_1_Pipeline_VITIS_LOOP_63_1         |     -|                    -|         -|        -|     -|       yes|      132|  1.320e+03|  0.35|  1 (~0%)|   -|  975 (~0%)|   1175 (2%)|    -|
+|    o VITIS_LOOP_63_1                        |    II|    Memory Dependency|         4|        2|    64|       yes|      130|  1.300e+03|  7.30|        -|   -|          -|           -|    -|
+|  + sha256_hasher_Pipeline_VITIS_LOOP_107_3  |     -|                    -|         -|        -|     -|       yes|       20|    200.000|  0.84|        -|   -|   16 (~0%)|   188 (~0%)|    -|
+|   o VITIS_LOOP_107_3                        |    II|  Resource Limitation|         3|        2|     8|       yes|       18|    180.000|  7.30|        -|   -|          -|           -|    -|
++---------------------------------------------+------+---------------------+----------+---------+------+----------+---------+-----------+------+---------+----+-----------+------------+-----+
+    II Violation Information: docs.amd.com/access/sources/dita/topic?Doc_Version=2025.2%20English&url=ug1448-hls-guidance&resourceid=200-880.html
+    Name Prefix: '+' for module, 'o' for loop, '*' for dataflow
+
+
+================================================================
+== HW Interfaces
+================================================================
+* S_AXILITE Interfaces
++---------------+------------+---------------+--------+----------+
+| Interface     | Data Width | Address Width | Offset | Register |
++---------------+------------+---------------+--------+----------+
+| s_axi_control | 32         | 12            | 1024   | 0        |
++---------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++---------------+-----------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface     | Register        | Offset | Width | Access | Description                      | Bit Fields                                                           |
++---------------+-----------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_control | CTRL            | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER            | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_control | IP_IER          | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_control | IP_ISR          | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_control | ctl_stop        | 0x10   | 32    | W      | Data signal of ctl_stop          |                                                                      |
+| s_axi_control | ctl_status      | 0x18   | 32    | R      | Data signal of ctl_status        |                                                                      |
+| s_axi_control | ctl_status_ctrl | 0x1c   | 32    | R      | Control signal of ctl_status     | 0=ctl_status_ap_vld                                                  |
+| s_axi_control | ctl_nonce       | 0x28   | 32    | R      | Data signal of ctl_nonce         |                                                                      |
+| s_axi_control | ctl_nonce_ctrl  | 0x2c   | 32    | R      | Control signal of ctl_nonce      | 0=ctl_nonce_ap_vld                                                   |
++---------------+-----------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++-------------------+-----------+---------------+
+| Argument          | Direction | Datatype      |
++-------------------+-----------+---------------+
+| mid_state_reg     | in        | unsigned int* |
+| residual_data_reg | in        | unsigned int* |
+| target_reg        | in        | unsigned int* |
+| ctl_status        | out       | unsigned int& |
+| ctl_nonce         | out       | unsigned int& |
+| ctl_stop          | in        | &             |
++-------------------+-----------+---------------+
+
+* SW-to-HW Mapping
++-------------------+---------------+----------+---------------------------------------------+
+| Argument          | HW Interface  | HW Type  | HW Info                                     |
++-------------------+---------------+----------+---------------------------------------------+
+| mid_state_reg     | s_axi_control | memory   | name=mid_state_reg offset=1024 range=32     |
+| residual_data_reg | s_axi_control | memory   | name=residual_data_reg offset=2048 range=16 |
+| target_reg        | s_axi_control | memory   | name=target_reg offset=3072 range=32        |
+| ctl_status        | s_axi_control | register | name=ctl_status offset=0x18 range=32        |
+| ctl_status        | s_axi_control | register | name=ctl_status_ctrl offset=0x1c range=32   |
+| ctl_nonce         | s_axi_control | register | name=ctl_nonce offset=0x28 range=32         |
+| ctl_nonce         | s_axi_control | register | name=ctl_nonce_ctrl offset=0x2c range=32    |
+| ctl_stop          | s_axi_control | register | name=ctl_stop offset=0x10 range=32          |
++-------------------+---------------+----------+---------------------------------------------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++--------------------------------------------+-----+--------+-------------+-------+--------+---------+
+| Name                                       | DSP | Pragma | Variable    | Op    | Impl   | Latency |
++--------------------------------------------+-----+--------+-------------+-------+--------+---------+
+| + sha256_hasher                            | 0   |        |             |       |        |         |
+|   xor_ln156_1_fu_423_p2                    |     |        | xor_ln156_1 | xor   | auto   | 0       |
+|   xor_ln156_fu_429_p2                      |     |        | xor_ln156   | xor   | auto   | 0       |
+|   and_ln156_fu_435_p2                      |     |        | and_ln156   | and   | auto   | 0       |
+|   icmp_ln157_fu_440_p2                     |     |        | icmp_ln157  | seteq | auto   | 0       |
+|   add_ln156_fu_499_p2                      |     |        | add_ln156   | add   | fabric | 0       |
+|   or_ln173_fu_510_p2                       |     |        | or_ln173    | or    | auto   | 0       |
+|  + sha256_hasher_Pipeline_VITIS_LOOP_144_1 | 0   |        |             |       |        |         |
+|    icmp_ln144_fu_116_p2                    |     |        | icmp_ln144  | seteq | auto   | 0       |
+|    add_ln144_fu_122_p2                     |     |        | add_ln144   | add   | fabric | 0       |
+|    xor_ln145_fu_143_p2                     |     |        | xor_ln145   | xor   | auto   | 0       |
+|  + sha256_hasher_Pipeline_VITIS_LOOP_148_2 | 0   |        |             |       |        |         |
+|    icmp_ln148_fu_73_p2                     |     |        | icmp_ln148  | seteq | auto   | 0       |
+|    add_ln148_fu_79_p2                      |     |        | add_ln148   | add   | fabric | 0       |
+|  + sha256_hasher_Pipeline_VITIS_LOOP_94_1  | 0   |        |             |       |        |         |
+|    icmp_ln94_fu_54_p2                      |     |        | icmp_ln94   | seteq | auto   | 0       |
+|    add_ln94_fu_65_p2                       |     |        | add_ln94    | add   | fabric | 0       |
+|  + hash                                    | 0   |        |             |       |        |         |
+|    add_ln66_fu_477_p2                      |     |        | add_ln66    | add   | fabric | 0       |
+|    add_ln67_fu_483_p2                      |     |        | add_ln67    | add   | fabric | 0       |
+|    add_ln68_fu_503_p2                      |     |        | add_ln68    | add   | fabric | 0       |
+|    add_ln69_fu_509_p2                      |     |        | add_ln69    | add   | fabric | 0       |
+|    add_ln70_fu_529_p2                      |     |        | add_ln70    | add   | fabric | 0       |
+|    add_ln71_fu_535_p2                      |     |        | add_ln71    | add   | fabric | 0       |
+|    add_ln72_fu_555_p2                      |     |        | add_ln72    | add   | fabric | 0       |
+|    add_ln73_fu_561_p2                      |     |        | add_ln73    | add   | fabric | 0       |
+|   + hash_Pipeline_VITIS_LOOP_63_1          | 0   |        |             |       |        |         |
+|     icmp_ln63_fu_751_p2                    |     |        | icmp_ln63   | seteq | auto   | 0       |
+|     add_ln63_fu_757_p2                     |     |        | add_ln63    | add   | fabric | 0       |
+|     xor_ln30_fu_967_p2                     |     |        | xor_ln30    | xor   | auto   | 0       |
+|     xor_ln30_1_fu_973_p2                   |     |        | xor_ln30_1  | xor   | auto   | 0       |
+|     xor_ln30_2_fu_987_p2                   |     |        | xor_ln30_2  | xor   | auto   | 0       |
+|     xor_ln30_3_fu_993_p2                   |     |        | xor_ln30_3  | xor   | auto   | 0       |
+|     add_ln30_1_fu_1005_p2                  |     |        | add_ln30_1  | add   | fabric | 0       |
+|     xor_ln42_fu_1059_p2                    |     |        | xor_ln42    | xor   | auto   | 0       |
+|     and_ln42_fu_1065_p2                    |     |        | and_ln42    | and   | auto   | 0       |
+|     and_ln42_1_fu_1071_p2                  |     |        | and_ln42_1  | and   | auto   | 0       |
+|     xor_ln42_1_fu_1093_p2                  |     |        | xor_ln42_1  | xor   | auto   | 0       |
+|     xor_ln42_2_fu_1107_p2                  |     |        | xor_ln42_2  | xor   | auto   | 0       |
+|     xor_ln42_3_fu_1113_p2                  |     |        | xor_ln42_3  | xor   | auto   | 0       |
+|     add_ln42_1_fu_1119_p2                  |     |        | add_ln42_1  | add   | fabric | 0       |
+|     add_ln42_fu_1131_p2                    |     |        | add_ln42    | add   | fabric | 0       |
+|     e_2_fu_1305_p2                         |     |        | e_2         | add   | fabric | 0       |
+|     and_ln51_fu_1142_p2                    |     |        | and_ln51    | and   | auto   | 0       |
+|     xor_ln51_fu_1148_p2                    |     |        | xor_ln51    | xor   | auto   | 0       |
+|     and_ln51_1_fu_1154_p2                  |     |        | and_ln51_1  | and   | auto   | 0       |
+|     xor_ln51_1_fu_1160_p2                  |     |        | xor_ln51_1  | xor   | auto   | 0       |
+|     xor_ln51_2_fu_1334_p2                  |     |        | xor_ln51_2  | xor   | auto   | 0       |
+|     xor_ln51_3_fu_1340_p2                  |     |        | xor_ln51_3  | xor   | auto   | 0       |
+|  + sha256_hasher_Pipeline_VITIS_LOOP_100_2 | 0   |        |             |       |        |         |
+|    icmp_ln100_fu_54_p2                     |     |        | icmp_ln100  | seteq | auto   | 0       |
+|    add_ln100_fu_65_p2                      |     |        | add_ln100   | add   | fabric | 0       |
+|  + hash_1                                  | 0   |        |             |       |        |         |
+|    add_ln66_fu_448_p2                      |     |        | add_ln66    | add   | fabric | 0       |
+|    add_ln67_fu_455_p2                      |     |        | add_ln67    | add   | fabric | 0       |
+|    add_ln68_fu_508_p2                      |     |        | add_ln68    | add   | fabric | 0       |
+|    add_ln69_fu_515_p2                      |     |        | add_ln69    | add   | fabric | 0       |
+|    add_ln70_fu_536_p2                      |     |        | add_ln70    | add   | fabric | 0       |
+|    add_ln71_fu_543_p2                      |     |        | add_ln71    | add   | fabric | 0       |
+|    add_ln72_fu_564_p2                      |     |        | add_ln72    | add   | fabric | 0       |
+|    add_ln73_fu_571_p2                      |     |        | add_ln73    | add   | fabric | 0       |
+|   + hash_1_Pipeline_VITIS_LOOP_63_1        | 0   |        |             |       |        |         |
+|     icmp_ln63_fu_703_p2                    |     |        | icmp_ln63   | seteq | auto   | 0       |
+|     add_ln63_fu_709_p2                     |     |        | add_ln63    | add   | fabric | 0       |
+|     xor_ln30_fu_919_p2                     |     |        | xor_ln30    | xor   | auto   | 0       |
+|     xor_ln30_1_fu_925_p2                   |     |        | xor_ln30_1  | xor   | auto   | 0       |
+|     xor_ln30_2_fu_939_p2                   |     |        | xor_ln30_2  | xor   | auto   | 0       |
+|     xor_ln30_3_fu_945_p2                   |     |        | xor_ln30_3  | xor   | auto   | 0       |
+|     add_ln30_1_fu_957_p2                   |     |        | add_ln30_1  | add   | fabric | 0       |
+|     xor_ln42_fu_1011_p2                    |     |        | xor_ln42    | xor   | auto   | 0       |
+|     and_ln42_fu_1017_p2                    |     |        | and_ln42    | and   | auto   | 0       |
+|     and_ln42_1_fu_1023_p2                  |     |        | and_ln42_1  | and   | auto   | 0       |
+|     xor_ln42_1_fu_1045_p2                  |     |        | xor_ln42_1  | xor   | auto   | 0       |
+|     xor_ln42_2_fu_1059_p2                  |     |        | xor_ln42_2  | xor   | auto   | 0       |
+|     xor_ln42_3_fu_1065_p2                  |     |        | xor_ln42_3  | xor   | auto   | 0       |
+|     add_ln42_1_fu_1071_p2                  |     |        | add_ln42_1  | add   | fabric | 0       |
+|     add_ln42_fu_1083_p2                    |     |        | add_ln42    | add   | fabric | 0       |
+|     e_fu_1257_p2                           |     |        | e           | add   | fabric | 0       |
+|     and_ln51_fu_1094_p2                    |     |        | and_ln51    | and   | auto   | 0       |
+|     xor_ln51_fu_1100_p2                    |     |        | xor_ln51    | xor   | auto   | 0       |
+|     and_ln51_1_fu_1106_p2                  |     |        | and_ln51_1  | and   | auto   | 0       |
+|     xor_ln51_1_fu_1112_p2                  |     |        | xor_ln51_1  | xor   | auto   | 0       |
+|     xor_ln51_2_fu_1286_p2                  |     |        | xor_ln51_2  | xor   | auto   | 0       |
+|     xor_ln51_3_fu_1292_p2                  |     |        | xor_ln51_3  | xor   | auto   | 0       |
+|  + sha256_hasher_Pipeline_VITIS_LOOP_107_3 | 0   |        |             |       |        |         |
+|    xor_ln109_fu_111_p2                     |     |        | xor_ln109   | xor   | auto   | 0       |
+|    icmp_ln114_fu_168_p2                    |     |        | icmp_ln114  | setlt | auto   | 0       |
+|    icmp_ln115_fu_177_p2                    |     |        | icmp_ln115  | setlt | auto   | 0       |
+|    xor_ln115_fu_183_p2                     |     |        | xor_ln115   | xor   | auto   | 0       |
+|    add_ln107_fu_189_p2                     |     |        | add_ln107   | add   | fabric | 0       |
+|    xor_ln107_fu_207_p2                     |     |        | xor_ln107   | xor   | auto   | 0       |
+|    and_ln115_fu_213_p2                     |     |        | and_ln115   | and   | auto   | 0       |
++--------------------------------------------+-----+--------+-------------+-------+--------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++-------------------------------------+---------------+-----------+------+------+--------+------------------+------+---------+------------------+
+| Name                                | Usage         | Type      | BRAM | URAM | Pragma | Variable         | Impl | Latency | Bitwidth, Depth, |
+|                                     |               |           |      |      |        |                  |      |         | Banks            |
++-------------------------------------+---------------+-----------+------+------+--------+------------------+------+---------+------------------+
+| + sha256_hasher                     |               |           | 2    | 0    |        |                  |      |         |                  |
+|   control_s_axi_U                   | interface     | s_axilite |      |      |        |                  |      |         |                  |
+|   block_U                           | ram_t2p array |           |      |      |        | block            | auto | 1       | 32, 16, 1        |
+|   block2_U                          | ram_t2p array |           |      |      |        | block2           | auto | 1       | 32, 16, 1        |
+|   hash_out_U                        | ram_t2p array |           |      |      |        | hash_out         | auto | 1       | 32, 8, 1         |
+|   stored_mid_state_U                | ram_2p        |           |      |      |        | stored_mid_state | auto | 1       | 32, 8, 1         |
+|   stored_target_U                   | ram_1p        |           |      |      |        | stored_target    | auto | 1       | 32, 8, 1         |
+|  + hash                             |               |           | 1    | 0    |        |                  |      |         |                  |
+|   + hash_Pipeline_VITIS_LOOP_63_1   |               |           | 1    | 0    |        |                  |      |         |                  |
+|     k_U                             | rom_1p        |           | 1    |      |        | k                | auto | 1       | 32, 64, 1        |
+|  + hash_1                           |               |           | 1    | 0    |        |                  |      |         |                  |
+|   + hash_1_Pipeline_VITIS_LOOP_63_1 |               |           | 1    | 0    |        |                  |      |         |                  |
+|     k_U                             | rom_1p        |           | 1    |      |        | k                | auto | 1       | 32, 64, 1        |
++-------------------------------------+---------------+-----------+------+------+--------+------------------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Inferred Pragmas
++-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
+| Type            | Options                                                                                                                                                             | Location                                                                                                                                                                         | Inferred From                            |
++-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
+| ARRAY_PARTITION | dim=1 type=complete variable=sha256_hasher(unsigned int*, unsigned int*, unsigned int*, unsigned int&, unsigned int&, unsigned int volatile&)::stored_residual_data | variable sha256_hasher(unsigned int*, unsigned int*, unsigned int*, unsigned int&, unsigned int&, unsigned int volatile&)::stored_residual_data in sha256_hasher (miner.cpp:140) | syn.array_partition.complete_threshold=4 |
+| PIPELINE        |                                                                                                                                                                     | loop VITIS_LOOP_63_1 (miner.cpp:63:22) in hash (miner.cpp:63)                                                                                                                    | syn.compile.pipeline_loops=64            |
+| PIPELINE        |                                                                                                                                                                     | loop VITIS_LOOP_144_1 (miner.cpp:144:27) in sha256_hasher (miner.cpp:144)                                                                                                        | syn.compile.pipeline_loops=64            |
+| PIPELINE        |                                                                                                                                                                     | loop VITIS_LOOP_148_2 (miner.cpp:148:27) in sha256_hasher (miner.cpp:148)                                                                                                        | syn.compile.pipeline_loops=64            |
+| PIPELINE        |                                                                                                                                                                     | loop VITIS_LOOP_107_3 (miner.cpp:107:23) in sha256_hasher (miner.cpp:107)                                                                                                        | syn.compile.pipeline_loops=64            |
+| PIPELINE        |                                                                                                                                                                     | loop VITIS_LOOP_100_2 (miner.cpp:100:23) in sha256_hasher (miner.cpp:100)                                                                                                        | syn.compile.pipeline_loops=64            |
+| PIPELINE        |                                                                                                                                                                     | loop VITIS_LOOP_94_1 (miner.cpp:94:22) in sha256_hasher (miner.cpp:94)                                                                                                           | syn.compile.pipeline_loops=64            |
++-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+------------------------------------------+
+
+* Valid Pragma Syntax
++-----------+--------------------------------------------------------------+----------------------------------+
+| Type      | Options                                                      | Location                         |
++-----------+--------------------------------------------------------------+----------------------------------+
+| INTERFACE | s_axilite port=mid_state_reg bundle=control offset=0x400     | in sha256_hasher (miner.cpp:128) |
+| INTERFACE | s_axilite port=residual_data_reg bundle=control offset=0x800 | in sha256_hasher (miner.cpp:129) |
+| INTERFACE | s_axilite port=target_reg bundle=control offset=0xC00        | in sha256_hasher (miner.cpp:130) |
+| INTERFACE | s_axilite port=ctl_status bundle=control offset=0x8          | in sha256_hasher (miner.cpp:131) |
+| INTERFACE | s_axilite port=ctl_nonce bundle=control offset=0xC           | in sha256_hasher (miner.cpp:132) |
+| INTERFACE | s_axilite port=ctl_stop bundle=control offset=0x10           | in sha256_hasher (miner.cpp:133) |
+| INTERFACE | s_axilite port=return bundle=control                         | in sha256_hasher (miner.cpp:134) |
++-----------+--------------------------------------------------------------+----------------------------------+
+
+
